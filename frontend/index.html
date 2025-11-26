@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArogyaSaathi — Heart Disease Awareness & Risk Demo</title>
+  <meta name="description" content="AI-powered heart disease awareness tool — learn about prevention, symptoms, and early risk detection." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="hero-gradient hero-gradient--light" aria-hidden="true"></div>
+  <div class="hero-gradient hero-gradient--dark" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="ArogyaSaathi Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="logoG" x1="0" x2="1">
+            <stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#3b82f6"/>
+          </linearGradient></defs>
+          <path fill="url(#logoG)" d="M24 8c6.6-8 26 2 14 16L24 40 10 24C-2 10 17 0 24 8z"/>
+        </svg>
+        <span class="brand-text">ArogyaSaathi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#solutions">Solutions</a>
+        <a href="#how">How it Works</a>
+        <a href="#about-disease">About</a>
+        <a href="symptoms.html">Symptoms</a>
+        <a href="risk.html">Risk</a>
+        <a href="prevention.html">Prevention</a>
+        <a href="diagnosis.html">Diagnosis</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="lifestyle.html">Lifestyle</a>
+        <a href="prepare.html">Prepare</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="predict.html">Predict</a>
+        <a href="faqs.html">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeBtn" class="chip" aria-label="Toggle theme">🌙 Dark</button>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 class="display">
+          Earlier insight.<br/>
+          <span class="gradient-text">More confident care.</span>
+        </h1>
+        <p class="lead">Estimate heart disease risk using your ML model — clear visuals, transparent logic, and beautiful design.</p>
+        <div class="hero-actions">
+          <a href="predict.html" class="btn">Try the live demo</a>
+          <a href="#solutions" class="btn ghost">Explore solutions</a>
+        </div>
+        <div class="trust">
+          <span class="muted">Inspired by clinical practices</span>
+        </div>
+      </div>
+      <figure class="hero-art card lift">
+        <img src="data:image/jpeg;base64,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" alt="Cardiac visualization" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="container section" id="solutions">
+    <h2 class="h2 center">Purpose-built for clarity</h2>
+    <p class="center muted max640">Design that earns trust: clean palette, evidence-informed messaging, and smooth user flow.</p>
+    <div class="grid three">
+      <article class="card lift">
+        <div class="icon-circle"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zm0 5h12v2H3zm0 5h18v2H3z"/></svg></div>
+        <h3>Structured inputs</h3>
+        <p>Aligns with real clinical datasets (like Kaggle Cleveland Heart Dataset) for seamless inference.</p>
+      </article>
+      <article class="card lift">
+        <div class="icon-circle"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 100 20A10 10 0 0012 2Zm1 5v5l4 2-1 1-5-3V7h2Z"/></svg></div>
+        <h3>Fast feedback</h3>
+        <p>Instant risk visualization using animated gauge and live thresholds.</p>
+      </article>
+      <article class="card lift">
+        <div class="icon-circle"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21 3 12l1.4-1.4L12 18.2 19.6 10.6 21 12z"/></svg></div>
+        <h3>Transparent logic</h3>
+        <p>Model logic and thresholds exposed for full interpretability.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section soft" id="how">
+    <div class="container">
+      <h2 class="h2 center">How it works</h2>
+      <div class="storyboard">
+        <div class="node card lift"><span class="num">1</span><h3>Preprocess</h3><p>Numeric coercion and missing-value imputation pipeline.</p></div>
+        <div class="node card lift"><span class="num">2</span><h3>Predict</h3><p>Random Forest model compares probability vs threshold (0.4).</p></div>
+        <div class="node card lift"><span class="num">3</span><h3>Communicate</h3><p>Risk displayed via color-coded semicircular gauge.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="container section" id="about-disease">
+    <h2 class="h2 center">What Is Heart Disease?</h2>
+    <p class="muted max640 center">Heart disease includes various conditions affecting the heart’s structure and function — most commonly coronary artery disease (CAD), where narrowed arteries reduce blood flow and increase risk of heart attack.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container foot">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48"><defs><linearGradient id="logoG2" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><path fill="url(#logoG2)" d="M24 8c6.6-8 26 2 14 16L24 40 10 24C-2 10 17 0 24 8z"/></svg>
+          <span class="brand-text">ArogyaSaathi</span>
+        </div>
+        <p class="muted small">© <span id="year"></span> ArogyaSaathi • For educational use only.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#solutions">Solutions</a>
+        <a href="#how">How it Works</a>
+        <a href="#about-disease">About</a>
+        <a href="predict.html">Predict</a>
+        <a href="faqs.html">FAQs</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Risk Prediction Demo — ArogyaSaathi</title>
+  <meta name="description" content="Try the live ArogyaSaathi heart disease risk prediction demo powered by machine learning. Enter sample values to estimate heart disease probability in real-time." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="hero-gradient hero-gradient--light" aria-hidden="true"></div>
+  <div class="hero-gradient hero-gradient--dark" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="ArogyaSaathi Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="logoG" x1="0" x2="1">
+            <stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#3b82f6"/>
+          </linearGradient></defs>
+          <path fill="url(#logoG)" d="M24 8c6.6-8 26 2 14 16L24 40 10 24C-2 10 17 0 24 8z"/>
+        </svg>
+        <span class="brand-text">ArogyaSaathi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="symptoms.html">Symptoms</a>
+        <a href="risk.html">Risk</a>
+        <a href="prevention.html">Prevention</a>
+        <a href="diagnosis.html">Diagnosis</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="lifestyle.html">Lifestyle</a>
+        <a href="prepare.html">Prepare</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="faqs.html">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeBtn" class="chip">🌙 Dark</button>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero soft" style="background:
+      linear-gradient(120deg, rgba(139,92,246,.25), rgba(236,72,153,.25)),
+      center/cover;">
+    <div class="container">
+      <h1 class="display center">
+        Live <span class="gradient-text">Risk Prediction Demo</span>
+      </h1>
+      <p class="center muted max640">
+        Estimate your heart disease probability using our machine learning model.  
+        This demo is for educational purposes only — not a clinical diagnosis.
+      </p>
+    </div>
+  </section>
+
+  <!-- PREDICTION FORM -->
+  <section class="section glass">
+    <div class="container">
+      <h2 class="h2 center">Try the ArogyaSaathi Model</h2>
+      <p class="center muted max640">Enter the sample values below to see the live model inference. The model uses a Random Forest Classifier with a threshold of <strong>0.40</strong>.</p>
+
+      <!-- Animated Progress Bar -->
+      <div id="analyzeBar" class="progress hidden" aria-hidden="true">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Analyzing…</div>
+      </div>
+
+      <!-- Form -->
+      <form id="heartForm" class="card form-grid" novalidate>
+        <div class="field"><label for="age">Age</label><input type="number" id="age" min="1" max="120" placeholder="e.g., 54" required></div>
+        <div class="field"><label for="sex">Sex</label>
+          <select id="sex" required><option value="" disabled selected>Select</option><option value="1">Male (1)</option><option value="0">Female (0)</option></select>
+        </div>
+        <div class="field"><label for="cp">Chest Pain Type</label>
+          <select id="cp" required><option value="" disabled selected>Select</option><option value="0">Typical (0)</option><option value="1">Atypical (1)</option><option value="2">Non-anginal (2)</option><option value="3">Asymptomatic (3)</option></select>
+        </div>
+        <div class="field"><label for="trestbps">Resting BP</label><input type="number" id="trestbps" min="60" max="250" placeholder="e.g., 130" required></div>
+        <div class="field"><label for="chol">Cholesterol</label><input type="number" id="chol" min="80" max="700" placeholder="e.g., 246" required></div>
+        <div class="field"><label for="fbs">Fasting Blood Sugar</label>
+          <select id="fbs" required><option value="" disabled selected>Select</option><option value="1">≥120 mg/dL (1)</option><option value="0">&lt;120 mg/dL (0)</option></select>
+        </div>
+        <div class="field"><label for="restecg">Resting ECG</label>
+          <select id="restecg" required><option value="" disabled selected>Select</option><option value="0">Normal (0)</option><option value="1">ST-T abnormality (1)</option><option value="2">LVH (2)</option></select>
+        </div>
+        <div class="field"><label for="thalachh">Max Heart Rate</label><input type="number" id="thalachh" min="60" max="250" placeholder="e.g., 150" required></div>
+        <div class="field"><label for="exang">Exercise-Induced Angina</label>
+          <select id="exang" required><option value="" disabled selected>Select</option><option value="1">Yes (1)</option><option value="0">No (0)</option></select>
+        </div>
+        <div class="field"><label for="oldpeak">ST Depression</label><input type="number" id="oldpeak" step="0.1" min="0" max="10" placeholder="e.g., 1.4" required></div>
+        <div class="field"><label for="slope">Slope</label>
+          <select id="slope" required><option value="" disabled selected>Select</option><option value="0">Upsloping (0)</option><option value="1">Flat (1)</option><option value="2">Downsloping (2)</option></select>
+        </div>
+        <div class="field"><label for="ca">CA (0–4)</label><input type="number" id="ca" min="0" max="4" placeholder="e.g., 1" required></div>
+        <div class="field"><label for="thal">Thal</label>
+          <select id="thal" required><option value="" disabled selected>Select</option><option value="0">Unknown (0)</option><option value="1">Normal (1)</option><option value="2">Fixed defect (2)</option><option value="3">Reversible defect (3)</option></select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Predict</button>
+          <button type="reset" class="btn ghost" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <!-- Result -->
+      <div id="result" class="card result hidden" aria-live="polite">
+        <div class="gauge-wrap">
+          <div class="gauge glassy">
+            <div id="gaugeNeedle" class="gauge-needle" aria-hidden="true"></div>
+            <div class="gauge-cap"></div>
+          </div>
+          <div id="gaugeLabel" class="gauge-label">—</div>
+        </div>
+        <div class="result-copy">
+          <h3 id="result-text" class="result-title">Awaiting input…</h3>
+          <p class="muted small">Educational tool — not a diagnosis.</p>
+          <div class="chips">
+            <span class="chip" id="badgeThreshold">Threshold: 0.40</span>
+            <span class="chip">Model: Random Forest</span>
+            <span class="chip">n_estimators: 100</span>
+          </div>
+        </div>
+        <img id="result-img" class="result-img" src="https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=800&auto=format&fit=crop" alt="Healthy lifestyle">
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO SECTION -->
+  <section class="section soft">
+    <div class="container">
+      <h2 class="h2 center">How It Works</h2>
+      <div class="grid three">
+        <article class="card lift">
+          <h3>1. Input</h3>
+          <p class="muted">You provide clinical-style data similar to those used in heart disease datasets (e.g., age, cholesterol, BP).</p>
+        </article>
+        <article class="card lift">
+          <h3>2. Predict</h3>
+          <p class="muted">Our trained ML model (Random Forest) analyzes inputs and estimates probability of heart disease risk.</p>
+        </article>
+        <article class="card lift">
+          <h3>3. Interpret</h3>
+          <p class="muted">The semicircle gauge displays the probability visually, comparing it with a 0.40 threshold for easy understanding.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container section">
+    <div class="center max640">
+      <h2 class="h2">Understand your data better</h2>
+      <p class="muted">
+        ArogyaSaathi bridges technology and awareness — helping people visualize how risk models interpret health data safely and transparently.
+      </p>
+      <div style="margin-top:20px">
+        <a href="index.html" class="btn ghost">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container foot">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <defs><linearGradient id="logoG2" x1="0" x2="1">
+              <stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#3b82f6"/>
+            </linearGradient></defs>
+            <path fill="url(#logoG2)" d="M24 8c6.6-8 26 2 14 16L24 40 10 24C-2 10 17 0 24 8z"/>
+          </svg>
+          <span class="brand-text">ArogyaSaathi</span>
+        </div>
+        <p class="muted small">© <span id="year"></span> ArogyaSaathi • For educational use only.</p>
+      </div>
+
+      <nav class="foot-links">
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

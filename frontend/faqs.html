@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQs — ArogyaSaathi</title>
+  <meta name="description" content="Find answers about the ArogyaSaathi project — its purpose, data, accuracy, and ethical use. Learn how this educational demo helps you understand heart disease awareness through AI." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="hero-gradient hero-gradient--light" aria-hidden="true"></div>
+  <div class="hero-gradient hero-gradient--dark" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="ArogyaSaathi Home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><linearGradient id="logoG" x1="0" x2="1">
+            <stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#3b82f6"/>
+          </linearGradient></defs>
+          <path fill="url(#logoG)" d="M24 8c6.6-8 26 2 14 16L24 40 10 24C-2 10 17 0 24 8z"/>
+        </svg>
+        <span class="brand-text">ArogyaSaathi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="symptoms.html">Symptoms</a>
+        <a href="risk.html">Risk</a>
+        <a href="prevention.html">Prevention</a>
+        <a href="diagnosis.html">Diagnosis</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="lifestyle.html">Lifestyle</a>
+        <a href="prepare.html">Prepare</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="predict.html">Predict</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeBtn" class="chip">🌙 Dark</button>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero soft" style="background:
+      linear-gradient(120deg, rgba(59,130,246,.25), rgba(139,92,246,.25)),
+       center/cover;">
+    <div class="container">
+      <h1 class="display center">
+        Frequently Asked <span class="gradient-text">Questions</span>
+      </h1>
+      <p class="center muted max640">
+        Get quick, clear answers about how ArogyaSaathi works, what it teaches, and how it supports awareness about heart disease and AI in healthcare.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="container section">
+    <h2 class="h2 center">Common Questions</h2>
+    <p class="center muted max640">Click to expand each question and learn more about the system, ethics, and usage.</p>
+
+    <div class="accordion">
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">Is ArogyaSaathi a medical diagnostic tool?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>No. ArogyaSaathi is an educational demo built to show how machine learning can be applied in healthcare. It does not diagnose or replace professional medical advice.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">What data is this model trained on?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>The model uses publicly available datasets like the Cleveland Heart Disease Dataset (Kaggle/UCI). All values are anonymized and structured for learning purposes only.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">How accurate is the prediction?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>Accuracy depends on training data quality and the chosen ML algorithm. The current Random Forest classifier offers solid baseline results, but should never be used for real patient evaluation.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">Does the website collect or store my data?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>No. All processing happens locally or via a demo backend endpoint. No personal or identifying data is collected, stored, or shared.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">Can I modify or retrain the model?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>Yes! The model can be retrained or replaced using new datasets. You can experiment with algorithms like Logistic Regression, XGBoost, or Neural Networks.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">What technologies power ArogyaSaathi?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>ArogyaSaathi combines HTML, CSS, and JavaScript on the frontend, with a Python Flask backend for prediction. The ML model uses scikit-learn for inference.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">What threshold does the model use?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>The default decision threshold is <strong>0.40</strong> — meaning predictions above 40% probability are flagged as high risk for educational visualization.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">Why was ArogyaSaathi created?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>It was developed as a student project to raise awareness about the intersection of artificial intelligence, ethics, and preventive healthcare — showing how responsible tech can empower education.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">Who can use this demo?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>Students, developers, researchers, and anyone curious about AI in healthcare. It’s safe to explore and perfect for academic demonstrations.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <button class="trigger" aria-expanded="false">What future improvements are planned?<span class="chev">▾</span></button>
+        <div class="panel">
+          <p>Potential updates include deep learning models, improved visualization, and integration with wearable health data for real-time insights.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+  <!-- CALL TO ACTION -->
+  <section class="container section">
+    <div class="center max640">
+      <h2 class="h2">Thank you for exploring ArogyaSaathi</h2>
+      <p class="muted">
+        We hope this platform helps you understand how AI, data, and human insight come together in healthcare.  
+        Continue learning, stay curious, and always prioritize your wellbeing.
+      </p>
+      <div style="margin-top:20px">
+        <a href="index.html" class="btn ghost">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container foot">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <defs><linearGradient id="logoG2" x1="0" x2="1">
+              <stop offset="0" stop-color="#8b5cf6"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#3b82f6"/>
+            </linearGradient></defs>
+            <path fill="url(#logoG2)" d="M24 8c6.6-8 26 2 14 16L24 40 10 24C-2 10 17 0 24 8z"/>
+          </svg>
+          <span class="brand-text">ArogyaSaathi</span>
+        </div>
+        <p class="muted small">© <span id="year"></span> ArogyaSaathi • For educational use only.</p>
+      </div>
+
+      <nav class="foot-links">
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

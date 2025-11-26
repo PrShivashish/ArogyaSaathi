@@ -1,6 +1,48 @@
-# 🫀 **ArogyaSaathi** — AI-Powered Cardiovascular Risk Prediction Platform
+# 🫀 **ArogyaSaathi** - AI-Powered Cardiovascular Risk Prediction Platform
 
 > *Your Personal Health Companion for Proactive Heart Disease Prevention*
+
+---
+
+## 🛠️ Complete Technology Stack
+
+### Frontend Layer
+[![HTML5](https://img.shields.io/badge/HTML5-E34C26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
+
+### Backend Layer
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Flask-CORS](https://img.shields.io/badge/Flask--CORS-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask-cors.readthedocs.io/)
+
+### Machine Learning & Data Science
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+[![joblib](https://img.shields.io/badge/joblib-FF6B9D?style=for-the-badge&logo=python&logoColor=white)](https://joblib.readthedocs.io/)
+
+### ML Model & Algorithm
+[![Random Forest](https://img.shields.io/badge/Random%20Forest-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/stable/modules/ensemble.html#forests)
+[![AI](https://img.shields.io/badge/Artificial%20Intelligence-5B21B6?style=for-the-badge&logo=openai&logoColor=white)](https://en.wikipedia.org/wiki/Artificial_intelligence)
+[![ML](https://img.shields.io/badge/Machine%20Learning-FF6B9D?style=for-the-badge&logo=tensorflow&logoColor=white)](https://en.wikipedia.org/wiki/Machine_learning)
+
+### Database & Data Formats
+[![CSV](https://img.shields.io/badge/CSV-4CAF50?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTAtNC40OC0xMC0xMC0xMHptMCA4Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMiAyLS45IDItMi0uOS0yLTItMnptMC00Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMiAyLS45IDItMi0uOS0yLTItMnptMCA4Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMiAyLS45IDItMi0uOS0yLTItMnoiLz48L3N2Zz4=&logoColor=white)](https://www.csv.org/)
+[![JSON](https://img.shields.io/badge/JSON-FCC624?style=for-the-badge&logo=json&logoColor=black)](https://www.json.org/)
+
+### Development Tools
+[![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)](https://code.visualstudio.com/)
+[![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PrShivashish/ArogyaSaathi)
+
+### Healthcare & Compliance
+[![HIPAA](https://img.shields.io/badge/HIPAA%20Compliant-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://www.hhs.gov/hipaa/index.html)
+[![Clinical Grade](https://img.shields.io/badge/Clinical%20Grade-FF6B35?style=for-the-badge&logo=health&logoColor=white)](https://en.wikipedia.org/wiki/Clinical_medicine)
+[![Medical AI](https://img.shields.io/badge/Medical%20AI-4A90E2?style=for-the-badge&logo=openai&logoColor=white)](https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare)
+
+---
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python Version](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/downloads/)

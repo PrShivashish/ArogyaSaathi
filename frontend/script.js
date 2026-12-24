@@ -35,6 +35,7 @@ const navLinks = document.querySelector(".nav-links");
 if (navToggle && navLinks) {
   function setMenu(open) {
     navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     navLinks.classList.toggle("is-open", open);
   }
   navToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("is-open")));
@@ -55,12 +56,12 @@ document.querySelectorAll('.nav a[href^="#"], .foot-links a[href^="#"], .btn[hre
     const id = a.getAttribute("href").slice(1);
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
-    if (navLinks && getComputedStyle(navLinks).position === "absolute") navLinks.style.display = "none";
   });
 });
 
 // Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 // ===== FAQ ACCORDION =====
 document.querySelectorAll(".accordion .item").forEach(item => {
@@ -93,6 +94,7 @@ function setGauge(prob) {
 // ===== FORM / PREDICTION + PROGRESS BAR =====
 const form = document.getElementById("heartForm");
 const resultDiv = document.getElementById("result");
+const comparison = document.getElementById("comparison");
 const resultText = document.getElementById("result-text");
 
 const badgeThreshold = document.getElementById("badgeThreshold");
@@ -176,6 +178,7 @@ form.addEventListener("submit", async function(e){
   }
 
   resultText.textContent = "Analyzing…";
+  comparison.textContent = "";
 
   resultDiv.classList.remove("hidden");
   setGauge(0);
@@ -194,10 +197,14 @@ form.addEventListener("submit", async function(e){
     if (!Number.isFinite(data.threshold)) throw new Error("Missing model threshold");
     badgeThreshold.textContent = "Threshold: " + data.threshold.toFixed(2);
     setResultUI(data.prediction, data.proba);
+    const references = examples.map(values => window.scoreExample(values).proba);
+    comparison.textContent = "Fixed examples for comparison: " +
+      references.map((score, index) => (index ? "B" : "A") + " " + (score * 100).toFixed(1) + "%").join(" · ") +
+      ". These scores describe model output, not your personal risk.";
     finishProgress(true);
     resultDiv.scrollIntoView({block:"nearest", behavior:"smooth"});
   } catch (err) {
-    resultText.textContent = "No prediction available. Check the inputs and service.";
+    resultText.textContent = "The local model is unavailable. Reload this page and try a fictional example.";
     gaugeLabel.textContent = "Score unavailable";
 
     resultDiv.style.border = "1px solid rgba(245,158,11,.35)";

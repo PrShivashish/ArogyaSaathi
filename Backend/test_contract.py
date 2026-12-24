@@ -36,7 +36,12 @@ def test_demo_assets():
     from server import app
     client = app.test_client()
     assert client.get("/demo/predict.html").status_code == 200
-    assert b'"/predict"' in client.get("/demo/script.js").data
+    page = client.get("/demo/predict.html").data
+    assert b'connect-src \'none\'' in page and b'form-action \'none\'' in page
+    assert b'src="classifier.js"' in page
+    script = client.get("/demo/script.js").data
+    assert b"window.scoreExample(input_list)" in script
+    assert b'fetch(' not in script and b'XMLHttpRequest' not in script
 
 
 def test_real_pipeline_with_synthetic_record():

@@ -1,6 +1,28 @@
 # ArogyaSaathi | Heart health education
 
-[Open the full application](https://prshivashish-arogyasaathi.static.hf.space/) or [try the 13-input form](https://prshivashish-arogyasaathi.static.hf.space/predict.html). Use fictional values only. The model runs locally in the browser. The application does not collect or save health records.
+[**Open the application**](https://prshivashish-arogyasaathi.static.hf.space/) · [**Compare fictional cases**](https://prshivashish-arogyasaathi.static.hf.space/predict.html) · [**Explore tree votes**](https://prshivashish-arogyasaathi-lab.static.hf.space/) · [Live checks](https://github.com/PrShivashish/ArogyaSaathi/actions/workflows/live-check.yml)
+
+How do individual decision trees contribute to a classifier’s score? Start with a fictional case, change one input and compare the result with the two fixed examples. The public app runs the model in your browser. It does not save or upload the form values.
+
+**For education only.** Use fictional values. Model scores do not estimate your personal risk or provide a diagnosis.
+
+<details>
+<summary><strong>Reproduce a browser check</strong></summary>
+
+Choose **Example A**, then **Calculate score**. Repeat with **Example B**. The deployed examples returned 18.0% and 70.0% in the desktop and mobile checks. An out-of-range entry should hide the previous result. Reset clears the form.
+
+[Browser checks](Backend/browser_check.py) · [Model export](Backend/export_lab.py) · [Input validation](Backend/test_contract.py)
+
+</details>
+
+<details>
+<summary><strong>Privacy and availability checks</strong></summary>
+
+The form's content security policy blocks network connections and form submission. The [browser test](Backend/browser_check.py) also checks that scoring makes no network requests.
+
+Run `python Backend/live_check.py` to check the deployed form, model assets and lab. Add `--sample` to repeat the read-only sample. All 24 warm requests to the home and form pages succeeded at concurrency three (median 441 ms, p95 1,207 ms). These timings measure page delivery only.
+
+</details>
 
 Run the export below to generate `frontend/classifier.js`, then serve the entire `frontend` directory as static files. The separate algorithm lab remains available below.
 

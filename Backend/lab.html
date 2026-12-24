@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArogyaSaathi | Random forest lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#182f32;font:16px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:24px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:6px 0 20px;border-bottom:1px solid #d9e3e0}header b{letter-spacing:-.6px;font-size:22px}header b:before{content:"+";display:inline-grid;place-items:center;color:white;background:#087368;border-radius:8px;font:bold 23px system-ui;width:31px;height:31px;margin-right:8px}
+a,small{color:#245b56}h1{font-size:clamp(29px,5vw,46px);line-height:1.14;margin:30px 0 12px;letter-spacing:-1.5px}
+p{max-width:72ch;margin:8px 0 22px;color:#465d60}aside{padding:13px 16px;background:#fff2d9;color:#694809;border-radius:9px;margin-bottom:20px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,details{background:white;padding:24px;border:1px solid #d9e3e0;border-radius:16px}
+article:last-child{background:#103b40;color:#fff}article:last-child p{color:#d4e6e6}
+h2{margin:0 0 15px;font-size:19px}button{font:inherit;cursor:pointer;border:1px solid #b8d1cb;color:#10443d;background:white;flex:1;border-radius:9px;padding:10px}
+button[aria-pressed=true]{background:#086c60;color:white}input{width:100%;accent-color:#087368}
+label{display:block;margin:24px 0 8px}output{float:right;font-weight:bold}strong{font-size:46px;letter-spacing:-1px}#trees{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:18px 0}
+i{background:#4e6d73;aspect-ratio:1;border-radius:3px}.yes{background:#60e2b4}details{margin:16px 0}summary{cursor:pointer;font-weight:650}
+@media(max-width:700px){section{grid-template-columns:1fr}main{padding:14px}article{padding:18px}header b{font-size:18px}nav{gap:6px}}
+</style>
+<main><header><b>ArogyaSaathi</b><a href="https://github.com/PrShivashish/ArogyaSaathi" target="_blank" rel="noopener noreferrer">Source code ↗</a></header>
+<h1>Inside a random forest</h1>
+<p>Choose a fictional example and change two features. See how 100 decision trees combine their outputs into a single model score.</p>
+<aside>Educational simulation only. Use fictional values. This score does not estimate your personal health risk or provide a diagnosis.</aside>
+<section><article><h2>Sample inputs</h2>
+<nav aria-label="Examples"><button>Case A</button><button>Case B</button><button>Case C</button></nav>
+<label>Maximum heart rate <output id="v1"></output><input id="pulse" type="range" min="100" max="190" step="5"></label>
+<label>ST depression (oldpeak) <output id="v2"></output><input id="old" type="range" min="0" max="3" step="0.1"></label>
+<small>All model calculations run in this browser. Changing a control does not upload its value.</small>
+</article><article><h2>Model output</h2><div class="row" aria-live="polite"><strong id="score"></strong><b id="class"></b></div>
+<div id="trees" aria-hidden="true"></div><p id="votes"></p>
+Each square represents a tree. The model averages the scores and assigns class 1 above a threshold of 0.40.</article></section>
+<details><summary>View all 13 input features</summary><p id="features"></p></details>
+<small>These examples demonstrate software behaviour. Clinical performance has not been established.</small>
+</main>
+<script>
+const forest=/*MODEL*/null;
+// inference begin
+function evaluateTree(tree,row){
+ let node=tree[0];
+ while(node.length>1)node=tree[Math.fround(row[node[0]])<=node[1]?node[2]:node[3]];
+ return node[0]
+}
+function predict(row){return forest.trees.reduce((s,t)=>s+evaluateTree(t,row),0)/forest.trees.length}
+// inference end
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('button')];let chosen=0;
+function update(){
+ const row=forest.inputs[chosen].slice();row[7]=+$('pulse').value;row[9]=+$('old').value;
+ $('v1').value=row[7];$('v2').value=row[9].toFixed(1);
+ const result=predict(row);$('score').textContent=result.toFixed(3);$('class').textContent='Class '+Number(result>forest.threshold);
+ let count=0;$('trees').replaceChildren(...forest.trees.map(t=>{const tile=document.createElement('i');if(evaluateTree(t,row)>.5){tile.className='yes';count++}return tile}));
+ $('votes').textContent=count+' of '+forest.trees.length+' trees favour class 1.';
+ $('features').textContent=forest.labels.map((k,n)=>k+' = '+row[n]).join('  ·  ');
+}
+function select(n){chosen=n;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));$('pulse').value=forest.inputs[n][7];$('old').value=forest.inputs[n][9];update()}
+buttons.forEach((b,n)=>b.onclick=()=>select(n));$('pulse').oninput=$('old').oninput=update;select(0)
+</script></html>

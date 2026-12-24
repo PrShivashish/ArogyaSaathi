@@ -1,6 +1,5 @@
 # backend/server.py
 from flask import Flask, request, jsonify
-import joblib
 import numpy as np
 import pandas as pd
 import math
@@ -12,13 +11,23 @@ app = Flask(__name__, static_folder=str(Path(__file__).resolve().parents[1] / "f
             static_url_path="/demo")
 app.config["MAX_CONTENT_LENGTH"] = 8192
 
-MODEL_PATH = Path(__file__).with_name("heart_model.pkl")
+SOURCE = Path(__file__).with_name("raw_merged_heart_dataset.csv")
 
 
 @lru_cache(maxsize=1)
 def load_model():
-    # Load only an operator-controlled artifact. Never accept uploaded pickles.
-    return joblib.load(MODEL_PATH)
+    """Fit the educational demo from the bundled CSV without deserialising a pickle."""
+    from app import build_model_pipeline, _resolve_column_aliases
+    from sklearn.model_selection import train_test_split
+    rows = _resolve_column_aliases(pd.read_csv(SOURCE)).drop_duplicates()
+    labels = rows.pop("target")
+    if set(labels.unique()) != {0, 1} or set(rows.columns) != set(FE_INPUT_ORDER):
+        raise ValueError("Unexpected dataset schema")
+    train, _, y, _ = train_test_split(rows, labels, test_size=0.25,
+                                      random_state=42, stratify=labels)
+    pipeline = build_model_pipeline()
+    pipeline.fit(train, y)
+    return {"feature_names": list(train.columns), "pipeline": pipeline, "threshold": 0.40}
 
 
 FE_INPUT_ORDER = [

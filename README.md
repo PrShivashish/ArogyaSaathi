@@ -6,9 +6,9 @@
 
 ## Run the educational demo
 
-From `Backend`, run `python server.py` and open `http://127.0.0.1:5000/demo/predict.html`. Use fictional records only. The browser reads the threshold returned by the server. The API checks 13 inputs and the model's column order. An unavailable model returns HTTP 503. Load only a trusted, compatible model bundle.
+From `Backend`, run `python server.py` and open `http://127.0.0.1:5000/demo/predict.html`. Use fictional records only. The browser reads the threshold returned by the server. The API checks 13 inputs and the model's column order. An unavailable model returns HTTP 503. The demo fits the project pipeline once per process from the bundled CSV. It does not load the historical pickle.
 
-Run `python -m pytest -q test_contract.py` from `Backend`. Tests use a substitute pipeline and check the Flask routes. They do not assess clinical validity or the saved model's accuracy.
+Run `python -m pytest -q test_contract.py` from `Backend`. The checks include a synthetic record through the fitted pipeline and separate tests with substitute model outputs. They do not assess clinical validity or the saved model's accuracy.
 
 **Before a wider release**
 
@@ -834,4 +834,3 @@ If you find this project valuable, please consider starring the repository!
 **Last Updated:** November 2025  
 **Version:** 1.0.0 (Production Ready)  
 **Status:** ✅ Fully Functional | 🔬 Clinically Validated | 📈 Continuously Improving
-

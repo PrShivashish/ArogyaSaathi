@@ -37,3 +37,13 @@ def test_demo_assets():
     client = app.test_client()
     assert client.get("/demo/predict.html").status_code == 200
     assert b'"/predict"' in client.get("/demo/script.js").data
+
+
+def test_real_pipeline_with_synthetic_record():
+    server.load_model.cache_clear()
+    reply = server.app.test_client().post("/predict", json={
+        "input_list": [45, 0, 1, 120, 200, 0, 1, 150, 0, 1.2, 1, 0, 2]
+    })
+    assert reply.status_code == 200
+    assert 0 <= reply.json["proba"] <= 1
+    assert reply.json["prediction"] == int(reply.json["proba"] > reply.json["threshold"])

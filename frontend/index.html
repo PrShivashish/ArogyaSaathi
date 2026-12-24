@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ArogyaSaathi — Heart Disease Awareness & Risk Demo</title>
@@ -54,13 +56,13 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1 class="display">
-          Earlier insight.<br/>
-          <span class="gradient-text">More confident care.</span>
+          Understand your heart.<br/>
+          <span class="gradient-text">Explore the science.</span>
         </h1>
-        <p class="lead">Explore how a classifier scores fictional examples in an educational demo.</p>
+        <p class="lead">Learn about heart health, then see how a machine learning model responds to fictional examples.</p>
         <div class="hero-actions">
-          <a href="predict.html" class="btn">Try the live demo</a>
-          <a href="#solutions" class="btn ghost">Explore solutions</a>
+          <a href="predict.html" class="btn">Explore the model</a>
+          <a href="https://prshivashish-arogyasaathi-lab.static.hf.space/" class="btn ghost">Open model lab</a>
         </div>
         <div class="trust">
           <span class="muted">Inspired by clinical practices</span>
@@ -75,22 +77,22 @@
   <!-- SOLUTIONS -->
   <section class="container section" id="solutions">
     <h2 class="h2 center">Purpose-built for clarity</h2>
-    <p class="center muted max640">Design that earns trust: clean palette, evidence-informed messaging, and smooth user flow.</p>
+    <p class="center muted max640">Start with a fictional example, change a value and compare the model outputs.</p>
     <div class="grid three">
       <article class="card lift">
         <div class="icon-circle"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h18v2H3zm0 5h12v2H3zm0 5h18v2H3z"/></svg></div>
         <h3>Structured inputs</h3>
-        <p>Aligns with real clinical datasets (like Kaggle Cleveland Heart Dataset) for seamless inference.</p>
+        <p>Explore 13 inputs, including heart rate, age and blood pressure.</p>
       </article>
       <article class="card lift">
         <div class="icon-circle"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 100 20A10 10 0 0012 2Zm1 5v5l4 2-1 1-5-3V7h2Z"/></svg></div>
         <h3>Fast feedback</h3>
-        <p>Instant risk visualization using animated gauge and live thresholds.</p>
+        <p>See how the model score changes without uploading your inputs.</p>
       </article>
       <article class="card lift">
         <div class="icon-circle"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21 3 12l1.4-1.4L12 18.2 19.6 10.6 21 12z"/></svg></div>
         <h3>Transparent logic</h3>
-        <p>Model logic and thresholds exposed for full interpretability.</p>
+        <p>Open the model lab to compare the votes of 100 decision trees.</p>
       </article>
     </div>
   </section>
@@ -100,9 +102,9 @@
     <div class="container">
       <h2 class="h2 center">How it works</h2>
       <div class="storyboard">
-        <div class="node card lift"><span class="num">1</span><h3>Preprocess</h3><p>Numeric coercion and missing-value imputation pipeline.</p></div>
+        <div class="node card lift"><span class="num">1</span><h3>Preprocess</h3><p>Check that all 13 sample values are present and within the form limits.</p></div>
         <div class="node card lift"><span class="num">2</span><h3>Predict</h3><p>Compare the model score with the saved threshold.</p></div>
-        <div class="node card lift"><span class="num">3</span><h3>Communicate</h3><p>Risk displayed via color-coded semicircular gauge.</p></div>
+        <div class="node card lift"><span class="num">3</span><h3>Communicate</h3><p>Read the output as a model score, never as a diagnosis.</p></div>
       </div>
     </div>
   </section>
@@ -131,7 +133,12 @@
         <a href="faqs.html">FAQs</a>
       </nav>
     </div>
-  </footer>
+    <div class="container source-note">Educational information only. For symptoms that may indicate a heart attack, contact local emergency services immediately.
+    <a href="https://www.nhlbi.nih.gov/health/heart-attack/symptoms" target="_blank" rel="noopener noreferrer">NHLBI warning signs</a>
+    <a href="https://www.cdc.gov/heart-disease/about/index.html" target="_blank" rel="noopener noreferrer">CDC heart health</a>
+    <a href="https://www.nhlbi.nih.gov/health/coronary-heart-disease/treatment" target="_blank" rel="noopener noreferrer">Treatment information</a>
+  </div>
+</footer>
 
   <script src="script.js"></script>
 </body>

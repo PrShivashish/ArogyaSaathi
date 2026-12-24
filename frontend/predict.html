@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Risk Prediction Demo — ArogyaSaathi</title>
-  <meta name="description" content="Try the live ArogyaSaathi heart disease risk prediction demo powered by machine learning. Enter sample values to estimate heart disease probability in real-time." />
+  <meta name="description" content="Explore a random forest on fictional inputs. For education only.">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -52,7 +54,7 @@
       center/cover;">
     <div class="container">
       <h1 class="display center">
-        Live <span class="gradient-text">Risk Prediction Demo</span>
+        Live <span class="gradient-text">Model Explorer</span>
       </h1>
       <p class="center muted max640">
         Use fictional sample values to explore the classifier. Do not enter personal health information.
@@ -65,7 +67,7 @@
   <section class="section glass">
     <div class="container">
       <h2 class="h2 center">Try the ArogyaSaathi Model</h2>
-      <p class="center muted max640">Enter the sample values below to see the live model inference. The server supplies the model score and decision threshold.</p>
+      <p class="center muted max640">Choose an example or enter fictional values. The score is calculated in this browser. Values are never uploaded or saved.</p>
 
       <!-- Animated Progress Bar -->
       <div id="analyzeBar" class="progress hidden" aria-hidden="true">
@@ -76,7 +78,12 @@
       </div>
 
       <!-- Form -->
-      <form id="heartForm" class="card form-grid" novalidate>
+      <div class="samples" aria-label="Fictional examples">
+        <button type="button" class="btn ghost" data-case="0">Example A</button>
+        <button type="button" class="btn ghost" data-case="1">Example B</button>
+        <a class="btn ghost" href="https://prshivashish-arogyasaathi-lab.static.hf.space/">View tree votes</a>
+      </div>
+      <form autocomplete="off" id="heartForm" class="card form-grid" novalidate>
         <div class="field"><label for="age">Age</label><input type="number" id="age" min="1" max="120" placeholder="e.g., 54" required></div>
         <div class="field"><label for="sex">Sex</label>
           <select id="sex" required><option value="" disabled selected>Select</option><option value="1">Male (1)</option><option value="0">Female (0)</option></select>
@@ -106,7 +113,7 @@
         </div>
 
         <div class="actions">
-          <button type="submit" class="btn">Predict</button>
+          <button type="submit" class="btn">Calculate score</button>
           <button type="reset" class="btn ghost" id="resetBtn">Reset</button>
         </div>
       </form>
@@ -188,8 +195,14 @@
         <a href="index.html">Home</a>
       </nav>
     </div>
-  </footer>
+    <div class="container source-note">Educational information only. For symptoms that may indicate a heart attack, contact local emergency services immediately.
+    <a href="https://www.nhlbi.nih.gov/health/heart-attack/symptoms" target="_blank" rel="noopener noreferrer">NHLBI warning signs</a>
+    <a href="https://www.cdc.gov/heart-disease/about/index.html" target="_blank" rel="noopener noreferrer">CDC heart health</a>
+    <a href="https://www.nhlbi.nih.gov/health/coronary-heart-disease/treatment" target="_blank" rel="noopener noreferrer">Treatment information</a>
+  </div>
+</footer>
 
+  <script src="classifier.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

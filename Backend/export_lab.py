@@ -44,6 +44,15 @@ def export():
     expected = model.predict_proba(pd.DataFrame(examples, columns=FE_INPUT_ORDER))[:, 1]
     actual = np.array(json.loads(js.stdout))
     np.testing.assert_allclose(expected, actual, rtol=0, atol=1e-10)
+    # Ship the same tested model to the original full website. Never send inputs to the host.
+    js_bundle = "(() => { const forest=" + payload + ";\n" + logic + """
+    window.scoreExample = values => {
+        if (values.length !== 13 || !values.every(Number.isFinite)) throw Error("Invalid sample");
+        const proba = predict(values);
+        return {proba, threshold:forest.threshold, prediction:Number(proba>forest.threshold)};
+    };
+    })();"""
+    (ROOT.parent / "frontend" / "classifier.js").write_text(js_bundle, encoding="utf-8")
     print("Browser and sklearn agree on", len(actual), "synthetic inputs")
     (ROOT / "index.html").write_text(template.replace("/*MODEL*/null", payload), encoding="utf-8")
 

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FAQs — ArogyaSaathi</title>
@@ -84,14 +86,14 @@
       <div class="item">
         <button class="trigger" aria-expanded="false">How accurate is the prediction?<span class="chev">▾</span></button>
         <div class="panel">
-          <p>Accuracy depends on training data quality and the chosen ML algorithm. The current Random Forest classifier offers solid baseline results, but should never be used for real patient evaluation.</p>
+          <p>The model has not been clinically validated. Its score cannot tell you whether you have heart disease.</p>
         </div>
       </div>
 
       <div class="item">
         <button class="trigger" aria-expanded="false">Does the website collect or store my data?<span class="chev">▾</span></button>
         <div class="panel">
-          <p>No. All processing happens locally or via a demo backend endpoint. No personal or identifying data is collected, stored, or shared.</p>
+          <p>The example form computes scores in your browser. It does not save or transmit the values. The site remembers the theme you choose.</p>
         </div>
       </div>
 
@@ -105,7 +107,7 @@
       <div class="item">
         <button class="trigger" aria-expanded="false">What technologies power ArogyaSaathi?<span class="chev">▾</span></button>
         <div class="panel">
-          <p>ArogyaSaathi combines HTML, CSS, and JavaScript on the frontend, with a Python Flask backend for prediction. The ML model uses scikit-learn for inference.</p>
+          <p>The public website runs exported scikit-learn decision trees in your browser. The original Python and Flask application is also available for local development.</p>
         </div>
       </div>
 
@@ -176,7 +178,12 @@
         <a href="index.html">Home</a>
       </nav>
     </div>
-  </footer>
+    <div class="container source-note">Educational information only. For symptoms that may indicate a heart attack, contact local emergency services immediately.
+    <a href="https://www.nhlbi.nih.gov/health/heart-attack/symptoms" target="_blank" rel="noopener noreferrer">NHLBI warning signs</a>
+    <a href="https://www.cdc.gov/heart-disease/about/index.html" target="_blank" rel="noopener noreferrer">CDC heart health</a>
+    <a href="https://www.nhlbi.nih.gov/health/coronary-heart-disease/treatment" target="_blank" rel="noopener noreferrer">Treatment information</a>
+  </div>
+</footer>
 
   <script src="script.js"></script>
 </body>

@@ -1,7 +1,3 @@
-// ===== CONFIG =====
-const API_ENDPOINT = "/predict";
-
-
 // ===== THEME TOGGLE with crossfade =====
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeBtn");
@@ -36,26 +32,20 @@ if (themeBtn) {
 // ===== NAV =====
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
-if (navToggle) {
-  navToggle.addEventListener("click", () => {
-    const expanded = navToggle.getAttribute("aria-expanded") === "true";
-    navToggle.setAttribute("aria-expanded", String(!expanded));
-    if (getComputedStyle(navLinks).display === "none") {
-      navLinks.style.display = "flex";
-      navLinks.style.flexDirection = "column";
-      navLinks.style.position = "absolute";
-      navLinks.style.right = "20px";
-      navLinks.style.top = "66px";
-      navLinks.style.background = getComputedStyle(document.body).getPropertyValue("--bg") || "#fff";
-      navLinks.style.border = "1px solid var(--line)";
-      navLinks.style.borderRadius = "12px";
-      navLinks.style.padding = "12px";
-      navLinks.style.gap = "10px";
-      navLinks.style.boxShadow = "0 18px 40px rgba(2,6,23,.12)";
-    } else {
-      navLinks.style.display = "none";
+if (navToggle && navLinks) {
+  function setMenu(open) {
+    navToggle.setAttribute("aria-expanded", String(open));
+    navLinks.classList.toggle("is-open", open);
+  }
+  navToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("is-open")));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
+      setMenu(false);
+      navToggle.focus();
     }
   });
+  navLinks.addEventListener("click", () => setMenu(false));
+  matchMedia("(max-width: 1480px)").addEventListener("change", () => setMenu(false));
 }
 
 // Smooth scroll
@@ -75,9 +65,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // ===== FAQ ACCORDION =====
 document.querySelectorAll(".accordion .item").forEach(item => {
   const trigger = item.querySelector(".trigger");
+  if (!trigger) return;
   trigger.addEventListener("click", () => {
     const open = item.hasAttribute("open");
-    document.querySelectorAll(".accordion .item").forEach(i => i.removeAttribute("open"));
+    document.querySelectorAll(".accordion .item").forEach(i => {
+      i.removeAttribute("open");
+      i.querySelector(".trigger")?.setAttribute("aria-expanded","false");
+    });
     if (!open) {
       item.setAttribute("open", "");
       trigger.setAttribute("aria-expanded", "true");
@@ -164,6 +158,15 @@ function setResultUI(prediction, prob) {
   resultDiv.classList.remove("hidden");
 }
 
+const examples = [[45,0,0,120,180,0,0,170,0,0,0,0,3], [52,1,2,135,210,0,1,155,0,1.2,1,1,2]];
+const fields = ["age","sex","cp","trestbps","chol","fbs","restecg","thalachh","exang","oldpeak","slope","ca","thal"];
+document.querySelectorAll("[data-case]").forEach(button => button.addEventListener("click", () => {
+  const example = examples[Number(button.dataset.case)];
+  fields.forEach((id,index) => {document.getElementById(id).value = String(example[index])});
+  resultDiv.classList.add("hidden");
+  form.querySelector("[type=submit]").focus({preventScroll:true});
+}));
+form.addEventListener("input", () => resultDiv.classList.add("hidden"));
 form.addEventListener("submit", async function(e){
   e.preventDefault();
 
@@ -183,15 +186,8 @@ form.addEventListener("submit", async function(e){
   const input_list = collectInputList();
 
   try {
-    const res = await fetch(API_ENDPOINT, {
-      signal: AbortSignal.timeout(15000),
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ input_list: input_list })
-    });
-
-    const data = await res.json();
-    if (!res.ok || !Number.isFinite(data.proba) || data.proba < 0 ||
+    const data = window.scoreExample(input_list);
+    if (!Number.isFinite(data.proba) || data.proba < 0 ||
         data.proba > 1 || ![0, 1].includes(data.prediction)) {
       throw new Error("Invalid model response");
     }
@@ -199,6 +195,7 @@ form.addEventListener("submit", async function(e){
     badgeThreshold.textContent = "Threshold: " + data.threshold.toFixed(2);
     setResultUI(data.prediction, data.proba);
     finishProgress(true);
+    resultDiv.scrollIntoView({block:"nearest", behavior:"smooth"});
   } catch (err) {
     resultText.textContent = "No prediction available. Check the inputs and service.";
     gaugeLabel.textContent = "Score unavailable";

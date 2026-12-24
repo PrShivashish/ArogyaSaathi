@@ -1,4 +1,8 @@
-# ArogyaSaathi | Random forest model lab
+# ArogyaSaathi | Heart health education
+
+[Open the full application](https://prshivashish-arogyasaathi.static.hf.space/) or [try the 13-input form](https://prshivashish-arogyasaathi.static.hf.space/predict.html). Use fictional values only. The model runs locally in the browser. The application does not collect or save health records.
+
+Run the export below to generate `frontend/classifier.js`, then serve the entire `frontend` directory as static files. The separate algorithm lab remains available below.
 
 [Open the interactive demo](https://prshivashish-arogyasaathi-lab.static.hf.space/) · [Source repository](https://github.com/PrShivashish/ArogyaSaathi)
 

@@ -250,3 +250,31 @@ html[data-theme="dark"] .footer{background:#0b1220;color:#cbd5e1;border-color:#1
   }
 
 
+
+.samples{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin:1.5rem auto}
+.source-note{padding:20px 0;font-size:.87rem;line-height:1.7;color:var(--ink-2)}
+.source-note a{display:inline-block;margin-inline-end:1rem;color:inherit;text-decoration:underline}
+input, select, .field{min-width:0;max-width:100%}
+:focus-visible{outline:3px solid var(--grad-a);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Keep all navigation destinations reachable at intermediate widths. */
+@media (max-width: 1480px){
+  .nav-toggle{display:block;padding:10px}
+  .nav-links{display:none}
+  .nav-links.is-open{display:flex;flex-direction:column;position:absolute;right:16px;top:66px;
+    padding:18px;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 18px 40px rgba(2,6,23,.12);max-height:calc(100dvh - 90px);overflow-y:auto}
+}
+.hero-grid > *, .grid > *, .storyboard > *, .result > *, .form-grid > *{min-width:0;overflow-wrap:anywhere}
+.hero-art{margin-inline:0}
+img{max-width:100%}
+.logos,.hero-actions,.foot-links,.cta-row{flex-wrap:wrap}
+@media(max-width:760px){
+  .grid.two,.grid.three,.storyboard,.hero-grid,.form-grid,.result{grid-template-columns:minmax(0,1fr)}
+  .nav-inner{gap:6px}
+  .nav-actions{gap:4px}
+}
+
+.nav-inner{max-width:1500px}
+@media(min-width:1481px){.nav-links{gap:14px;font-size:.93rem}}

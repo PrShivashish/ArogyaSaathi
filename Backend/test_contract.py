@@ -1,0 +1,39 @@
+import unittest
+from unittest.mock import patch, Mock
+import numpy as np
+import server
+
+
+class Contract(unittest.TestCase):
+    def setUp(self):
+        self.client = server.app.test_client()
+
+    def test_invalid_inputs_never_call_model(self):
+        with patch.object(server, "load_model") as load:
+            for data in [[], {}, {"input_list": [1]}, {"input_list": [True]*13},
+                         {"input_list": [None]*13}, {"input_list": ["12"]*13}]:
+                self.assertEqual(self.client.post("/predict", json=data).status_code, 400)
+            load.assert_not_called()
+
+    def test_reordered_schema_and_error_handling(self):
+        model = Mock()
+        cols = list(reversed(server.FE_INPUT_ORDER))
+        cols[cols.index("thalach")] = "thalachh"
+        bundle = dict(pipeline=model, feature_names=cols, threshold=0.6)
+        def submit():
+            return self.client.post("/predict", json={"input_list":list(range(13))})
+        with patch.object(server, "load_model", return_value=bundle):
+            model.predict_proba.return_value = np.array([[0.4,0.6]])
+            self.assertEqual(submit().json["prediction"], 0)
+            self.assertEqual(model.predict_proba.call_args.args[0]["thalachh"][0], 7)
+            model.predict_proba.return_value = np.array([[0,np.nan]])
+            self.assertEqual(submit().status_code, 503)
+            cols[0] = "unknown"
+            self.assertEqual(submit().status_code, 503)
+
+
+def test_demo_assets():
+    from server import app
+    client = app.test_client()
+    assert client.get("/demo/predict.html").status_code == 200
+    assert b'"/predict"' in client.get("/demo/script.js").data

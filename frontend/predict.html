@@ -55,7 +55,7 @@
         Live <span class="gradient-text">Risk Prediction Demo</span>
       </h1>
       <p class="center muted max640">
-        Estimate your heart disease probability using our machine learning model.  
+        Use fictional sample values to explore the classifier. Do not enter personal health information.
         This demo is for educational purposes only — not a clinical diagnosis.
       </p>
     </div>
@@ -65,7 +65,7 @@
   <section class="section glass">
     <div class="container">
       <h2 class="h2 center">Try the ArogyaSaathi Model</h2>
-      <p class="center muted max640">Enter the sample values below to see the live model inference. The model uses a Random Forest Classifier with a threshold of <strong>0.40</strong>.</p>
+      <p class="center muted max640">Enter the sample values below to see the live model inference. The server supplies the model score and decision threshold.</p>
 
       <!-- Animated Progress Bar -->
       <div id="analyzeBar" class="progress hidden" aria-hidden="true">
@@ -124,12 +124,12 @@
           <h3 id="result-text" class="result-title">Awaiting input…</h3>
           <p class="muted small">Educational tool — not a diagnosis.</p>
           <div class="chips">
-            <span class="chip" id="badgeThreshold">Threshold: 0.40</span>
+            <span class="chip" id="badgeThreshold">Awaiting model</span>
             <span class="chip">Model: Random Forest</span>
             <span class="chip">n_estimators: 100</span>
           </div>
         </div>
-        <img id="result-img" class="result-img" src="https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=800&auto=format&fit=crop" alt="Healthy lifestyle">
+
       </div>
     </div>
   </section>
@@ -145,11 +145,11 @@
         </article>
         <article class="card lift">
           <h3>2. Predict</h3>
-          <p class="muted">Our trained ML model (Random Forest) analyzes inputs and estimates probability of heart disease risk.</p>
+          <p class="muted">The classifier scores a sample record using 13 inputs.</p>
         </article>
         <article class="card lift">
           <h3>3. Interpret</h3>
-          <p class="muted">The semicircle gauge displays the probability visually, comparing it with a 0.40 threshold for easy understanding.</p>
+          <p class="muted">The gauge shows the model score. The label compares it with the saved threshold.</p>
         </article>
       </div>
     </div>

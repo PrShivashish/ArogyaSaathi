@@ -4,6 +4,16 @@
 
 ---
 
+## Run the educational demo
+
+From `Backend`, run `python server.py` and open `http://127.0.0.1:5000/demo/predict.html`. Use fictional records only. The browser reads the threshold returned by the server. The API checks 13 inputs and the model's column order. An unavailable model returns HTTP 503. Load only a trusted, compatible model bundle.
+
+Run `python -m pytest -q test_contract.py` from `Backend`. Tests use a substitute pipeline and check the Flask routes. They do not assess clinical validity or the saved model's accuracy.
+
+**Before a wider release**
+
+Validate artifact provenance, label definitions, calibration and subgroup performance independently. This is an educational classifier and cannot guide healthcare decisions.
+
 ## 🛠️ Complete Technology Stack
 
 ### Frontend Layer

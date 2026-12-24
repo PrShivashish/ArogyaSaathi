@@ -1,6 +1,6 @@
 // ===== CONFIG =====
-const API_ENDPOINT = "http://127.0.0.1:5000/predict";
-const DECISION_THRESHOLD = 0.40;
+const API_ENDPOINT = "/predict";
+
 
 // ===== THEME TOGGLE with crossfade =====
 const root = document.documentElement;
@@ -87,29 +87,29 @@ document.querySelectorAll(".accordion .item").forEach(item => {
   });
 });
 
-// ===== GAUGE =====
+if (document.getElementById("heartForm")) {
 const gaugeNeedle = document.getElementById("gaugeNeedle");
 const gaugeLabel = document.getElementById("gaugeLabel");
 function setGauge(prob) {
   const angle = -90 + (prob * 180); // [0..1] -> [-90..90]
   gaugeNeedle.style.setProperty("--angle", angle + "deg");
-  gaugeLabel.textContent = "Estimated probability: " + (prob * 100).toFixed(1) + "%";
+  gaugeLabel.textContent = "Model score: " + (prob * 100).toFixed(1) + "%";
 }
 
 // ===== FORM / PREDICTION + PROGRESS BAR =====
 const form = document.getElementById("heartForm");
 const resultDiv = document.getElementById("result");
 const resultText = document.getElementById("result-text");
-const resultImg = document.getElementById("result-img");
+
 const badgeThreshold = document.getElementById("badgeThreshold");
 const analyzeBar = document.getElementById("analyzeBar");
 const progressFill = document.getElementById("progressFill");
 const progressText = document.getElementById("progressText");
 
-badgeThreshold.textContent = "Threshold: " + DECISION_THRESHOLD.toFixed(2);
+badgeThreshold.textContent = "Awaiting model";
 
-function toNum(id){ return Number(document.getElementById(id).value); }
-function toSel(id){ return Number(document.getElementById(id).value); }
+function toNum(id){ const v = document.getElementById(id).value.trim(); return v ? Number(v) : NaN; }
+function toSel(id){ const v = document.getElementById(id).value.trim(); return v ? Number(v) : NaN; }
 
 function collectInputList() {
   return [
@@ -122,7 +122,7 @@ function collectInputList() {
     toSel("restecg"),
     toNum("thalachh"),
     toSel("exang"),
-    Number(document.getElementById("oldpeak").value),
+    toNum("oldpeak"),
     toSel("slope"),
     toNum("ca"),
     toSel("thal")
@@ -152,12 +152,12 @@ function finishProgress(success) {
 
 function setResultUI(prediction, prob) {
   if (prediction === 1) {
-    resultText.textContent = "High estimated risk detected";
-    resultImg.src = "https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=800&auto=format&fit=crop";
+    resultText.textContent = "Above model threshold. Educational demo only.";
+
     resultDiv.style.border = "1px solid rgba(239,68,68,.35)";
   } else {
-    resultText.textContent = "Low estimated risk";
-    resultImg.src = "https://images.unsplash.com/photo-1494390248081-4e521a5940db?q=80&w=800&auto=format&fit=crop";
+    resultText.textContent = "At or below model threshold. Educational demo only.";
+
     resultDiv.style.border = "1px solid rgba(34,197,94,.35)";
   }
   setGauge(prob);
@@ -173,47 +173,36 @@ form.addEventListener("submit", async function(e){
   }
 
   resultText.textContent = "Analyzing…";
-  resultImg.src = "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop";
+
   resultDiv.classList.remove("hidden");
   setGauge(0);
-
+  badgeThreshold.textContent = "Awaiting model";
+  gaugeLabel.textContent = "Waiting for score";
   startProgress();
 
   const input_list = collectInputList();
 
   try {
     const res = await fetch(API_ENDPOINT, {
+      signal: AbortSignal.timeout(15000),
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ input_list: input_list })
     });
 
     const data = await res.json();
-    const hasProba = typeof data.proba === "number";
-
-    let prediction;
-    if (data.prediction !== undefined) {
-      prediction = Number(data.prediction);
-    } else if (hasProba) {
-      prediction = data.proba > DECISION_THRESHOLD ? 1 : 0;
-    } else {
-      prediction = 0;
+    if (!res.ok || !Number.isFinite(data.proba) || data.proba < 0 ||
+        data.proba > 1 || ![0, 1].includes(data.prediction)) {
+      throw new Error("Invalid model response");
     }
-
-    let displayProb;
-    if (hasProba) {
-      displayProb = data.proba;
-    } else if (prediction === 1) {
-      displayProb = Math.max(DECISION_THRESHOLD + 0.05, 0.65);
-    } else {
-      displayProb = 0.25;
-    }
-
-    setResultUI(prediction, displayProb);
+    if (!Number.isFinite(data.threshold)) throw new Error("Missing model threshold");
+    badgeThreshold.textContent = "Threshold: " + data.threshold.toFixed(2);
+    setResultUI(data.prediction, data.proba);
     finishProgress(true);
   } catch (err) {
-    resultText.textContent = "Error connecting to prediction server.";
-    resultImg.src = "https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=800&auto=format&fit=crop";
+    resultText.textContent = "No prediction available. Check the inputs and service.";
+    gaugeLabel.textContent = "Score unavailable";
+
     resultDiv.style.border = "1px solid rgba(245,158,11,.35)";
     finishProgress(false);
   }
@@ -225,3 +214,5 @@ document.getElementById("resetBtn").addEventListener("click", function(){
   setGauge(0);
 });
 
+
+}
